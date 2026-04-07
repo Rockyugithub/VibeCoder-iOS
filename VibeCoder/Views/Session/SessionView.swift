@@ -14,6 +14,10 @@ struct SessionView: View {
     @State private var elapsedSeconds = 0
     @State private var timer: Timer?
     
+    // Used to dismiss keyboard on demand
+    @FocusState private var focusedField: Field?
+    enum Field { case name, notes }
+    
     private var timeString: String {
         let m = elapsedSeconds / 60
         let s = elapsedSeconds % 60
@@ -22,85 +26,104 @@ struct SessionView: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                // Session Timer Ring
-                ZStack {
-                    Circle()
-                        .stroke(Color.blue.opacity(0.1), lineWidth: 16)
-                        .frame(width: 220, height: 220)
-                    Circle()
-                        .trim(from: 0, to: isActive ? min(CGFloat(elapsedSeconds) / 3600, 1) : 0)
-                        .stroke(
-                            AngularGradient(colors: [.blue, .purple], center: .center),
-                            style: StrokeStyle(lineWidth: 16, lineCap: .round)
-                        )
-                        .frame(width: 220, height: 220)
-                        .rotationEffect(.degrees(-90))
-                        .animation(.linear, value: elapsedSeconds)
-                    
-                    VStack(spacing: 4) {
-                        Text(timeString)
-                            .font(.system(size: 46, weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                        Text(isActive ? "In Flow" : "Ready")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .padding(.top, 40)
+            // Tap background to dismiss keyboard
+            ZStack {
+                Color(.systemBackground)
+                    .ignoresSafeArea()
+                    .onTapGesture { focusedField = nil }
                 
-                Spacer()
-                
-                // Controls
-                VStack(spacing: 20) {
-                    // Session Name
-                    TextField("Session name", text: $sessionName)
-                        .textFieldStyle(.roundedBorder)
-                        .padding(.horizontal)
-                    
-                    // Vibe Score Slider
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text("Initial Vibe Score")
-                                .font(.subheadline.bold())
-                            Spacer()
-                            Text("\(Int(vibeScore))/10")
-                                .font(.subheadline.bold())
-                                .foregroundStyle(.blue)
+                VStack(spacing: 0) {
+                    // Session Timer Ring
+                    ZStack {
+                        Circle()
+                            .stroke(Color.blue.opacity(0.1), lineWidth: 16)
+                            .frame(width: 220, height: 220)
+                        Circle()
+                            .trim(from: 0, to: isActive ? min(CGFloat(elapsedSeconds) / 3600, 1) : 0)
+                            .stroke(
+                                AngularGradient(colors: [.blue, .purple], center: .center),
+                                style: StrokeStyle(lineWidth: 16, lineCap: .round)
+                            )
+                            .frame(width: 220, height: 220)
+                            .rotationEffect(.degrees(-90))
+                            .animation(.linear, value: elapsedSeconds)
+                        
+                        VStack(spacing: 4) {
+                            Text(timeString)
+                                .font(.system(size: 46, weight: .bold, design: .rounded))
+                                .monospacedDigit()
+                            Text(isActive ? L10n.inFlow(settings.currentLanguage) : L10n.ready(settings.currentLanguage))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
                         }
-                        Slider(value: $vibeScore, in: 1...10, step: 1)
-                            .tint(.blue)
                     }
-                    .padding(.horizontal)
+                    .padding(.top, 40)
                     
-                    // Notes
-                    TextField("Session notes (optional)", text: $notes, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
-                        .lineLimit(2...4)
-                        .padding(.horizontal)
+                    Spacer()
                     
-                    // Start / Stop Button
-                    Button {
-                        if isActive { stopSession() } else { startSession() }
-                    } label: {
-                        HStack {
-                            Image(systemName: isActive ? "stop.circle.fill" : "play.circle.fill")
-                                .font(.title2)
-                            Text(isActive ? "End Session" : "Start Session")
-                                .fontWeight(.semibold)
+                    // Controls
+                    VStack(spacing: 20) {
+                        // Session Name
+                        TextField("Session name", text: $sessionName)
+                            .textFieldStyle(.roundedBorder)
+                            .padding(.horizontal)
+                            .focused($focusedField, equals: .name)
+                            .onSubmit { focusedField = .notes }
+                        
+                        // Vibe Score Slider
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text(L10n.initialVibeScore(settings.currentLanguage))
+                                    .font(.subheadline.bold())
+                                Spacer()
+                                Text("\(Int(vibeScore))/10")
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.blue)
+                            }
+                            Slider(value: $vibeScore, in: 1...10, step: 1)
+                                .tint(.blue)
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(isActive ? Color.red : settings.accentColor)
-                        .foregroundStyle(.white)
-                        .cornerRadius(16)
                         .padding(.horizontal)
+                        
+                        // Notes
+                        TextField("Session notes (optional)", text: $notes, axis: .vertical)
+                            .textFieldStyle(.roundedBorder)
+                            .lineLimit(2...4)
+                            .padding(.horizontal)
+                            .focused($focusedField, equals: .notes)
+                        
+                        // Start / Stop Button
+                        Button {
+                            focusedField = nil   // dismiss keyboard before session starts
+                            if isActive { stopSession() } else { startSession() }
+                        } label: {
+                            HStack {
+                                Image(systemName: isActive ? "stop.circle.fill" : "play.circle.fill")
+                                    .font(.title2)
+                                Text(isActive ? L10n.endSession(settings.currentLanguage) : L10n.startSession(settings.currentLanguage))
+                                    .fontWeight(.semibold)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(isActive ? Color.red : settings.accentColor)
+                            .foregroundStyle(.white)
+                            .cornerRadius(16)
+                            .padding(.horizontal)
+                        }
+                        .animation(.spring(), value: isActive)
                     }
-                    .animation(.spring(), value: isActive)
+                    .padding(.bottom, 40)
                 }
-                .padding(.bottom, 40)
             }
             .navigationTitle("Session")
+            // Keyboard toolbar "Done" button
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { focusedField = nil }
+                        .fontWeight(.semibold)
+                }
+            }
         }
     }
     

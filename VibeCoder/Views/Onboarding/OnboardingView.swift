@@ -4,6 +4,7 @@ struct OnboardingView: View {
     @EnvironmentObject private var settings: AppSettings
     @State private var page = 0
     @State private var userName = ""
+    @FocusState private var nameFocused: Bool
     
     private let pages: [(icon: String, color: Color, title: String, body: String)] = [
         ("keyboard.fill", .blue,   "Vibe Coding",       "Track your coding flow states, measure your energy, and build the habit of deep-focus programming."),
@@ -84,6 +85,8 @@ struct OnboardingView: View {
                             TextField("Your name", text: $userName)
                                 .textFieldStyle(.roundedBorder)
                                 .padding(.horizontal, 40)
+                                .focused($nameFocused)
+                                .onSubmit { nameFocused = false }
                         }
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .animation(.easeInOut, value: page)
@@ -110,6 +113,13 @@ struct OnboardingView: View {
                     }
                 }
                 .padding(.bottom, 48)
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { nameFocused = false }
+                        .fontWeight(.semibold)
+                }
             }
         }
     }
