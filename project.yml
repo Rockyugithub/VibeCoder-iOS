@@ -1,0 +1,36 @@
+name: VibeCoder
+options:
+  bundleIdPrefix: com.user
+targets:
+  VibeCoder:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VibeCoder
+      - path: Shared
+    info:
+      path: VibeCoder/Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+        UILaunchScreen:
+          UILaunchScreen: {}
+        NSSiriUsageDescription: "VibeCoder needs Siri to start vibe coding sessions via AppIntents."
+        NSSupportsLiveActivities: true
+
+  VibeCoderWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VibeCoderWidget
+      - path: Shared
+    info:
+      path: VibeCoderWidget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - target: VibeCoder
