@@ -3,6 +3,7 @@ import SwiftData
 
 @main
 struct VibeCoderApp: App {
+    @StateObject private var settings = AppSettings()
     let container: ModelContainer
     
     init() {
@@ -15,7 +16,15 @@ struct VibeCoderApp: App {
     
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            Group {
+                if settings.hasSeenOnboarding {
+                    MainTabView()
+                } else {
+                    OnboardingView()
+                }
+            }
+            .environmentObject(settings)
+            .animation(.easeInOut, value: settings.hasSeenOnboarding)
         }
         .modelContainer(container)
     }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		08A5EB57BEDE28CE2041CF83 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52263E5FABD0C3E9608B692F /* L10n.swift */; };
 		12E2E284D9D52B152AB9D834 /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = BECA27518C092281D1446A91 /* Project.swift */; };
 		3342C01C2D6347558334B585 /* StartVibeSessionIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F99E9DE3E3DC73B25488B /* StartVibeSessionIntent.swift */; };
 		39FDC0FA2442B076BE820F56 /* VibeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18AF66CE291812930D13AD92 /* VibeSession.swift */; };
@@ -14,11 +15,18 @@
 		84E712A4BE03133041869FE8 /* VibeActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0188A7732A0A120A57B6A06C /* VibeActivityAttributes.swift */; };
 		87B7B5DBB2BB018ED5E97370 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 232EB6422F47BA26A81778FC /* LiveActivityManager.swift */; };
 		8AADD9E4877B9C398A365010 /* VibeActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0188A7732A0A120A57B6A06C /* VibeActivityAttributes.swift */; };
+		906658B9ABBB33AB60C04A14 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D37EDE5878A5E8212B1FEA /* DashboardView.swift */; };
+		A4D9EBCCC4CF4A38FECE4D3F /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8123EFCD8B5C8BE01876A2D7 /* ProfileView.swift */; };
+		B02579FF9B2EA8CE78DA8E6F /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE7D5F3CB887DDD5EBC657B /* StatsView.swift */; };
 		B74A6FFFD2E22DC7621996E3 /* VibeTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D166EE1060B0AE33B358EF /* VibeTag.swift */; };
 		B7DA745E74CDC39627069563 /* VibeAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09562237B1464C5EFE908DD /* VibeAnalyzer.swift */; };
+		B9237F0AB52B73904659B709 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18ADE0B7BE346012E1C4B4B /* MainTabView.swift */; };
+		DF2F6A356525D0C99222B789 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA6B29D37138A6C58717E74 /* ExploreView.swift */; };
+		E022B9E2BB6CB9A3AD330690 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83A04EBCCF1A3C6DCE9C80D /* AppSettings.swift */; };
 		EB8236D4280CF27684B25B06 /* ContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BA33566A1272C6A5013790 /* ContainerFactory.swift */; };
+		F4C531172DF9D9D03CA78239 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9AD2EF708AEBA429634F92 /* OnboardingView.swift */; };
 		F86AB394D25CF5918EFC8E8E /* VibeCoderWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C21BA9B4FC16643D5D060E7 /* VibeCoderWidget.swift */; };
-		FCDFA66A73E03A473D525B9F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE21E7A3AE18E316BDBF8EE3 /* HomeView.swift */; };
+		FD606475E5A4EA76264849E0 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB7F77943E20E0F9205849E /* SessionView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -33,27 +41,37 @@
 
 /* Begin PBXFileReference section */
 		0188A7732A0A120A57B6A06C /* VibeActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeActivityAttributes.swift; sourceTree = "<group>"; };
+		0CB7F77943E20E0F9205849E /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		11D37EDE5878A5E8212B1FEA /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		13B170C0831D391AC9C2DA36 /* VibeCoderWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VibeCoderWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		18AF66CE291812930D13AD92 /* VibeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeSession.swift; sourceTree = "<group>"; };
 		1C21BA9B4FC16643D5D060E7 /* VibeCoderWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeCoderWidget.swift; sourceTree = "<group>"; };
 		232EB6422F47BA26A81778FC /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		2A4F99E9DE3E3DC73B25488B /* StartVibeSessionIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartVibeSessionIntent.swift; sourceTree = "<group>"; };
+		3BE7D5F3CB887DDD5EBC657B /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		52263E5FABD0C3E9608B692F /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		56D12DCE99219657F22BA14A /* VibeCoder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VibeCoder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		60BA33566A1272C6A5013790 /* ContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerFactory.swift; sourceTree = "<group>"; };
 		68D166EE1060B0AE33B358EF /* VibeTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeTag.swift; sourceTree = "<group>"; };
+		7E9AD2EF708AEBA429634F92 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		7EA6B29D37138A6C58717E74 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		8123EFCD8B5C8BE01876A2D7 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		9FBD1E2E7EF7C904F34A6E31 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A18ADE0B7BE346012E1C4B4B /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		AA50C1552492E4E2B41569C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BECA27518C092281D1446A91 /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
-		DE21E7A3AE18E316BDBF8EE3 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		E09562237B1464C5EFE908DD /* VibeAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeAnalyzer.swift; sourceTree = "<group>"; };
 		F71C2CABD3F80DDA079B1208 /* VibeCoderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VibeCoderApp.swift; sourceTree = "<group>"; };
+		F83A04EBCCF1A3C6DCE9C80D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		237AA3FF77DB779B7B3DD330 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				F83A04EBCCF1A3C6DCE9C80D /* AppSettings.swift */,
 				60BA33566A1272C6A5013790 /* ContainerFactory.swift */,
+				52263E5FABD0C3E9608B692F /* L10n.swift */,
 				232EB6422F47BA26A81778FC /* LiveActivityManager.swift */,
 				BECA27518C092281D1446A91 /* Project.swift */,
 				E09562237B1464C5EFE908DD /* VibeAnalyzer.swift */,
@@ -61,6 +79,30 @@
 				68D166EE1060B0AE33B358EF /* VibeTag.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		267DAF470B87057F5FEF171A /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				0CB7F77943E20E0F9205849E /* SessionView.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		2D8620DACD8DE3B120FE49E4 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				11D37EDE5878A5E8212B1FEA /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		3DFC03BB98EC13F76646F93A /* Explore */ = {
+			isa = PBXGroup;
+			children = (
+				7EA6B29D37138A6C58717E74 /* ExploreView.swift */,
+			);
+			path = Explore;
 			sourceTree = "<group>";
 		};
 		59436BEBEBE80FA27F0E9BA1 /* VibeCoderWidget */ = {
@@ -87,7 +129,13 @@
 		7AA1A7B6EDD1DA3B7DE22219 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				DE21E7A3AE18E316BDBF8EE3 /* HomeView.swift */,
+				A18ADE0B7BE346012E1C4B4B /* MainTabView.swift */,
+				2D8620DACD8DE3B120FE49E4 /* Dashboard */,
+				3DFC03BB98EC13F76646F93A /* Explore */,
+				C89D300E40FAAFB9A41CD6DF /* Onboarding */,
+				C5339094F02408BB92AAA9AC /* Profile */,
+				267DAF470B87057F5FEF171A /* Session */,
+				FD513B4178F7C62D7DDE5575 /* Stats */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -108,6 +156,14 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		C5339094F02408BB92AAA9AC /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				8123EFCD8B5C8BE01876A2D7 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
 		C727E95CAAA1542FDAC16C00 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -115,6 +171,14 @@
 				13B170C0831D391AC9C2DA36 /* VibeCoderWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C89D300E40FAAFB9A41CD6DF /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				7E9AD2EF708AEBA429634F92 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		D20D666AD2B9C1E6E79B7C6B = {
@@ -125,6 +189,14 @@
 				59436BEBEBE80FA27F0E9BA1 /* VibeCoderWidget */,
 				C727E95CAAA1542FDAC16C00 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FD513B4178F7C62D7DDE5575 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				3BE7D5F3CB887DDD5EBC657B /* StatsView.swift */,
+			);
+			path = Stats;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -201,11 +273,19 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E022B9E2BB6CB9A3AD330690 /* AppSettings.swift in Sources */,
 				EB8236D4280CF27684B25B06 /* ContainerFactory.swift in Sources */,
-				FCDFA66A73E03A473D525B9F /* HomeView.swift in Sources */,
+				906658B9ABBB33AB60C04A14 /* DashboardView.swift in Sources */,
+				DF2F6A356525D0C99222B789 /* ExploreView.swift in Sources */,
+				08A5EB57BEDE28CE2041CF83 /* L10n.swift in Sources */,
 				87B7B5DBB2BB018ED5E97370 /* LiveActivityManager.swift in Sources */,
+				B9237F0AB52B73904659B709 /* MainTabView.swift in Sources */,
+				F4C531172DF9D9D03CA78239 /* OnboardingView.swift in Sources */,
+				A4D9EBCCC4CF4A38FECE4D3F /* ProfileView.swift in Sources */,
 				12E2E284D9D52B152AB9D834 /* Project.swift in Sources */,
+				FD606475E5A4EA76264849E0 /* SessionView.swift in Sources */,
 				3342C01C2D6347558334B585 /* StartVibeSessionIntent.swift in Sources */,
+				B02579FF9B2EA8CE78DA8E6F /* StatsView.swift in Sources */,
 				8AADD9E4877B9C398A365010 /* VibeActivityAttributes.swift in Sources */,
 				B7DA745E74CDC39627069563 /* VibeAnalyzer.swift in Sources */,
 				3A79428FDF68F8288419AA15 /* VibeCoderApp.swift in Sources */,
