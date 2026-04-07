@@ -1,4 +1,5 @@
 import AppIntents
+import SwiftData
 import Foundation
 
 struct StartVibeSessionIntent: AppIntent {
@@ -9,7 +10,19 @@ struct StartVibeSessionIntent: AppIntent {
     var initialScore: Int
     
     func perform() async throws -> some IntentResult {
-        return .result(dialog: "Vibe coding session started with score \(initialScore)!")
+        // Start Live Activity
+        await MainActor.run {
+            LiveActivityManager.shared.startSession(sessionName: "Vibe Coding", initialScore: initialScore)
+        }
+        
+        let container = try ContainerFactory.create()
+        let context = ModelContext(container)
+        
+        let newSession = VibeSession(vibeScore: initialScore, notes: "Started via Intent!")
+        context.insert(newSession)
+        try context.save()
+        
+        return .result(dialog: "Vibe coding session started and Activity launched!")
     }
 }
 
