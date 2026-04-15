@@ -1,14 +1,17 @@
 import SwiftUI
+import UIKit
+import AudioToolbox
 
 struct RelaxView: View {
     @EnvironmentObject private var settings: AppSettings
+    @State private var selectedMeditationMinutes = 2
     @State private var meditationCountdown = 120
     @State private var meditationActive = false
     @State private var tapScore = 0
-    @State private var colorIndex = 0
+    @State private var currentColorIndex = 0
 
     private var lang: AppLanguage { settings.currentLanguage }
-    private let palette: [Color] = [.mint, .purple, .teal, .indigo]
+    private let palette: [Color] = [.mint, .purple, .teal, .indigo, .pink, .yellow, .cyan, .orange]
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     private var meditationTimeText: String {
@@ -18,7 +21,7 @@ struct RelaxView: View {
     }
 
     private var activeColor: Color {
-        palette[colorIndex % palette.count]
+        palette[currentColorIndex % palette.count]
     }
 
     var body: some View {
@@ -38,6 +41,22 @@ struct RelaxView: View {
                         Text(L10n.relaxMeditationInstruction(lang))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Text(L10n.relaxDuration(lang))
+                                Spacer()
+                                Text("\(selectedMeditationMinutes) min")
+                                    .fontWeight(.semibold)
+                            }
+                            Stepper(value: $selectedMeditationMinutes, in: 1...10) {
+                                Text(L10n.relaxDurationHint(lang, selectedMeditationMinutes))
+                            }
+                            .disabled(meditationActive)
+                            .onChange(of: selectedMeditationMinutes) { newValue in
+                                guard !meditationActive else { return }
+                                meditationCountdown = newValue * 60
+                            }
+                        }
                         Text(meditationCountdown > 0 ? meditationTimeText : L10n.relaxMeditationComplete(lang))
                             .font(.system(size: 44, weight: .bold, design: .rounded))
                             .foregroundStyle(.primary)
@@ -45,7 +64,9 @@ struct RelaxView: View {
                             if meditationActive {
                                 meditationActive = false
                             } else {
-                                if meditationCountdown == 0 { meditationCountdown = 120 }
+                                if meditationCountdown == 0 || meditationCountdown != selectedMeditationMinutes * 60 {
+                                    meditationCountdown = selectedMeditationMinutes * 60
+                                }
                                 meditationActive = true
                             }
                         } label: {
@@ -69,6 +90,7 @@ struct RelaxView: View {
                         HStack(spacing: 12) {
                             Button {
                                 tapScore += 1
+                                playInteractionFeedback()
                             } label: {
                                 VStack {
                                     Image(systemName: "circle.fill")
@@ -83,7 +105,8 @@ struct RelaxView: View {
                                 .cornerRadius(14)
                             }
                             Button {
-                                colorIndex = (colorIndex + 1) % palette.count
+                                randomizeColor()
+                                playInteractionFeedback()
                             } label: {
                                 VStack {
                                     Image(systemName: "eyedropper.halffull")
@@ -122,8 +145,30 @@ struct RelaxView: View {
                 meditationCountdown -= 1
             } else {
                 meditationActive = false
+                playCompletionFeedback()
             }
         }
+    }
+
+    private func randomizeColor() {
+        var nextIndex = Int.random(in: 0..<palette.count)
+        while nextIndex == currentColorIndex && palette.count > 1 {
+            nextIndex = Int.random(in: 0..<palette.count)
+        }
+        currentColorIndex = nextIndex
+    }
+
+    private func playInteractionFeedback() {
+        let generator = UIImpactFeedbackGenerator(style: .light)
+        generator.impactOccurred()
+        AudioServicesPlaySystemSound(1104)
+    }
+
+    private func playCompletionFeedback() {
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+        AudioServicesPlaySystemSound(1117)
     }
 }
 
