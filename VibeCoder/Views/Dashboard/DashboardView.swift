@@ -35,6 +35,8 @@ struct DashboardView: View {
         return Double(todaySessions.map(\.vibeScore).reduce(0, +)) / Double(todaySessions.count)
     }
     
+    private var lang: AppLanguage { settings.currentLanguage }
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -70,6 +72,28 @@ struct DashboardView: View {
                     // Daily Goal Card
                     DailyGoalCard(sessions: todaySessions, goalMinutes: settings.dailyGoalMinutes)
                         .padding(.horizontal)
+                    
+                    NavigationLink {
+                        RelaxView()
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(L10n.relaxEntry(lang))
+                                    .font(.headline)
+                                Text(L10n.relaxEntrySubtitle(lang))
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "leaf.fill")
+                                .font(.title2)
+                                .foregroundStyle(.green)
+                        }
+                        .padding()
+                        .background(.regularMaterial)
+                        .cornerRadius(16)
+                    }
+                    .padding(.horizontal)
                     
                     // Quick Start Button
                     Button {

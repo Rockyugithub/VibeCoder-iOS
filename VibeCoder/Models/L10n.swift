@@ -93,6 +93,106 @@ struct L10n {
         }
     }
     
+    // MARK: - Relax
+    static func relaxEntry(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Relax"
+        case .simplifiedChinese:  return "放松一下"
+        case .traditionalChinese: return "放鬆一下"
+        }
+    }
+    static func relaxEntrySubtitle(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Meditate and play light stress-relief games"
+        case .simplifiedChinese:  return "冥想与轻松小游戏"
+        case .traditionalChinese: return "冥想與輕鬆小遊戲"
+        }
+    }
+    static func relaxWelcome(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Take a breath"
+        case .simplifiedChinese:  return "放松一下"
+        case .traditionalChinese: return "放鬆一下"
+        }
+    }
+    static func relaxSubtitle(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "A quiet corner for calm and quick stress relief."
+        case .simplifiedChinese:  return "这是一个让你冷静下来、缓解压力的角落。"
+        case .traditionalChinese: return "這是一個讓你冷靜下來、紓解壓力的角落。"
+        }
+    }
+    static func relaxMeditation(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Meditation"
+        case .simplifiedChinese:  return "冥想练习"
+        case .traditionalChinese: return "冥想練習"
+        }
+    }
+    static func relaxMeditationInstruction(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Follow the breathing timer to reset your focus."
+        case .simplifiedChinese:  return "跟随呼吸计时，恢复专注。"
+        case .traditionalChinese: return "跟隨呼吸計時，恢復專注。"
+        }
+    }
+    static func relaxMeditationComplete(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Deeply relaxed"
+        case .simplifiedChinese:  return "彻底放松了"
+        case .traditionalChinese: return "徹底放鬆了"
+        }
+    }
+    static func relaxStart(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Start"
+        case .simplifiedChinese:  return "开始"
+        case .traditionalChinese: return "開始"
+        }
+    }
+    static func relaxStop(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Stop"
+        case .simplifiedChinese:  return "停止"
+        case .traditionalChinese: return "停止"
+        }
+    }
+    static func relaxMiniGames(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Mini Games"
+        case .simplifiedChinese:  return "小游戏"
+        case .traditionalChinese: return "小遊戲"
+        }
+    }
+    static func relaxMiniGamesInstruction(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Play a quick button game to relieve tension."
+        case .simplifiedChinese:  return "玩一个轻松的小按钮游戏，缓解压力。"
+        case .traditionalChinese: return "玩一個輕鬆的小按鈕遊戲，紓解壓力。"
+        }
+    }
+    static func relaxTap(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Tap Bubble"
+        case .simplifiedChinese:  return "点一下气泡"
+        case .traditionalChinese: return "點一下氣泡"
+        }
+    }
+    static func relaxChangeColor(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Change Color"
+        case .simplifiedChinese:  return "换个颜色"
+        case .traditionalChinese: return "換個顏色"
+        }
+    }
+    static func relaxTapCount(_ lang: AppLanguage) -> String {
+        switch lang {
+        case .english:            return "Bubbles popped: %d"
+        case .simplifiedChinese:  return "已点气泡：%d"
+        case .traditionalChinese: return "已點氣泡：%d"
+        }
+    }
+    
     // MARK: - Session
     static func inFlow(_ lang: AppLanguage) -> String {
         switch lang {
